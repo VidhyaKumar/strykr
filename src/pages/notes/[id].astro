@@ -2,21 +2,21 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import { apps } from '../../apps';
-import { getPosts, formatDate } from '../../posts';
+import { getNotes, formatDate } from '../../notes';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  return posts.map((post, i) => ({
-    params: { id: post.id },
-    props: { post, adjacent: posts[i + 1] ?? posts[i - 1], older: !!posts[i + 1] },
+  const notes = await getNotes();
+  return notes.map((note, i) => ({
+    params: { id: note.id },
+    props: { note, adjacent: notes[i + 1] ?? notes[i - 1], older: !!notes[i + 1] },
   }));
 }
-const { post, adjacent, older } = Astro.props;
-const { title, category, date, description, app } = post.data;
-const { Content } = await render(post);
+const { note, adjacent, older } = Astro.props;
+const { title, category, date, description, app } = note.data;
+const { Content } = await render(note);
 ---
 
-<Site title={title} description={description} article={post.data}>
+<Site title={title} description={description} article={note.data}>
   <article>
     <div class="head">
       <a class="back" href="/notes/">
@@ -48,7 +48,7 @@ const { Content } = await render(post);
     )}
     {adjacent && (
       <a class="prev" href={`/notes/${adjacent.id}/`}>
-        <small>{older ? 'Previous' : 'Newer'} post</small>
+        <small>{older ? 'Previous' : 'Newer'} note</small>
         <span>{adjacent.data.title} →</span>
       </a>
     )}

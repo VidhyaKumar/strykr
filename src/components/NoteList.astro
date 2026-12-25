@@ -1,7 +1,7 @@
 ---
-import { formatDate, getPosts } from '../posts';
+import { formatDate, getNotes } from '../notes';
 const { archive = false } = Astro.props;
-const posts = await getPosts();
+const notes = await getNotes();
 ---
 
 <div class="intro">
@@ -9,7 +9,7 @@ const posts = await getPosts();
   <p>Exploring software development and agentic AI, by VK.</p>
 </div>
 <section aria-label="Field notes">
-  {(archive ? posts : posts.slice(0, 4)).map(({ id, data }) => (
+  {(archive ? notes : notes.slice(0, 4)).map(({ id, data }) => (
     <a class="entry" href={`/notes/${id}/`}>
       <strong>{data.title}</strong>
       <div class="meta">

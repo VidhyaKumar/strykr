@@ -1,17 +1,17 @@
 ---
 import { pages } from '../metadata';
 import Site from '../layouts/Site.astro';
-import PostList from '../components/PostList.astro';
+import NoteList from '../components/NoteList.astro';
 import { apps } from '../apps';
-import { getPosts } from '../posts';
-const posts = await getPosts();
+import { getNotes } from '../notes';
+const notes = await getNotes();
 ---
 
 <Site {...pages.home}>
-  <PostList />
+  <NoteList />
   <section class="cards" aria-label="Apps">
     {Object.entries(apps).map(([id, app]) => {
-      const latest = posts.find((post) => post.data.app === id);
+      const latest = notes.find((note) => note.data.app === id);
       return (
         <a
           class="card"

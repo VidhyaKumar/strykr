@@ -1,12 +1,12 @@
 import type { InferGetStaticPropsType } from 'astro';
 import { pages } from '../../metadata';
-import { getPosts } from '../../posts';
+import { getNotes } from '../../notes';
 import { renderCard } from '../../social-card';
 
 export async function getStaticPaths() {
   return [
     ...Object.entries(pages).map(([slug, props]) => ({ params: { slug }, props })),
-    ...(await getPosts()).map(({ id, data }) => ({ params: { slug: 'notes/' + id }, props: data })),
+    ...(await getNotes()).map(({ id, data }) => ({ params: { slug: 'notes/' + id }, props: data })),
   ];
 }
 

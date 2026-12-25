@@ -1,8 +1,8 @@
 import { getCollection } from 'astro:content';
 
-export async function getPosts() {
-  const posts = await getCollection('posts');
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+export async function getNotes() {
+  const notes = await getCollection('notes');
+  return notes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 export const formatDate = new Intl.DateTimeFormat('en-GB', {

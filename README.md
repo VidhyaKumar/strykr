@@ -8,7 +8,7 @@ Run `bun lint` to check JavaScript and TypeScript. Run `bun fmt` to format the p
 
 Run `bun run check` to run `bun lint`, `bun fmt --check` and `astro check`.
 
-## Write a post
+## Write a note
 
 Create `notes/my-slug.mdx`. The filename becomes `/notes/my-slug/`.
 
@@ -24,7 +24,7 @@ app: trackable
 Continue the article here.
 ```
 
-Omit `app` for an unrelated post. App keys and card content live in `src/apps.ts`. See `notes/auslan.mdx` for a named code block with a copy button and a full-width illustration.
+Omit `app` for an unrelated note. App keys and card content live in `src/apps.ts`. See `notes/auslan.mdx` for a named code block with a copy button and a full-width illustration.
 
 All MDX files in this folder are included in the build, including future dates. The newest four appear on the homepage. Each app card opens its latest article.
 

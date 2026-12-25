@@ -15,7 +15,7 @@ for (const page of pages)
   test(page, async () => {
     const html = await Bun.file('dist/' + page).text();
     const url = origin + '/' + page.slice(0, -10);
-    const post = page.startsWith('notes/') && page !== 'notes/index.html';
+    const isNote = page.startsWith('notes/') && page !== 'notes/index.html';
     const meta = {};
     new HTMLRewriter()
       .on('meta', {
@@ -26,7 +26,7 @@ for (const page of pages)
       .transform(html);
     expect(html).toContain(`rel="canonical" href="${url}"`);
     expect(meta['og:url']).toBe(url);
-    expect(meta['og:type']).toBe(post ? 'article' : 'website');
+    expect(meta['og:type']).toBe(isNote ? 'article' : 'website');
     expect(meta['og:description']).toBe(meta.description);
     expect(meta['twitter:card']).toBe('summary_large_image');
     expect(meta['twitter:image']).toBe(meta['og:image']);
@@ -44,7 +44,7 @@ for (const page of pages)
     const person = graph.find((item) => item['@type'] === 'Person');
     expect(person.name).toBe(meta.author);
     expect(graph.find((item) => item['@type'] === 'WebSite').url).toBe(origin + '/');
-    if (post) {
+    if (isNote) {
       const article = graph.find((item) => item['@type'] === 'BlogPosting');
       expect(article.author['@id']).toBe(person['@id']);
       expect(article.datePublished).toBe(html.match(/<time datetime="([^"]+)"/)[1]);
