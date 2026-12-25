@@ -11,7 +11,7 @@ const site = Astro.site!.href;
 const canonical = new URL(Astro.url.pathname, site).href;
 const slug = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'home';
 const image = new URL(`/og/${slug}.png`, site).href;
-const imageAlt = `${title} · strykr.dev`;
+const pageTitle = Astro.url.pathname === '/' ? title : `${title} · strykr.dev`;
 const author = {
   '@type': 'Person',
   '@id': site + '#author',
@@ -55,7 +55,7 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title} · strykr.dev</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -70,7 +70,7 @@ const schema = {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:alt" content={pageTitle} />
     {article && (
       <>
         <meta property="article:published_time" content={article.date.toISOString()} />
@@ -84,7 +84,7 @@ const schema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:image:alt" content={pageTitle} />
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
     {slug !== '404' && (
       <link rel="preload" href="/fonts/crimson.woff2" as="font" type="font/woff2" crossorigin />

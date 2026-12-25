@@ -85,7 +85,7 @@ export function renderCard({
     <rect width="1200" height="630" fill="url(#light)"/>
     <g stroke="${accent}" stroke-width="2" opacity=".82" fill="none">${lines.join('')}</g>
     <g transform="translate(72 63) scale(1.65)">${logo}</g>
-    ${text(brand, 'strykr.dev', 36, 125, 95)}
+    ${title === 'strykr.dev' ? '' : text(brand, 'strykr.dev', 36, 125, 95)}
     ${headline(title)}
     <path d="M74 552h46" stroke="${accent}" stroke-width="3"/>
     ${text(mono, label, 24, 142, 560, accent)}
