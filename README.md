@@ -1,6 +1,12 @@
 # strykr.dev
 
-Run `bun install` and `bun run dev` to edit the site. Astro requires Node.js 22.23.4 or newer.
+Use Bun 1.5 or newer. Run `bun install` and `bun run dev` to edit the site. Astro requires Node.js 22.23.4 or newer.
+
+## Lint and format
+
+Run `bun lint` to check JavaScript and TypeScript. Run `bun fmt` to format the project, including MDX. Bun reads `.prettierrc` and delegates `.astro` files to Prettier with `prettier-plugin-astro`.
+
+Run `bun run check` to run `bun lint`, `bun fmt --check` and `astro check`.
 
 ## Write a post
 

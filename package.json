@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "astro check",
+    "check": "bun lint && bun fmt --check && astro check",
     "audit:site": "node scripts/audit.mjs",
     "dev": "astro dev",
     "build": "astro build",
