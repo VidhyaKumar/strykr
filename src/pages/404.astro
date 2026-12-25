@@ -1,21 +1,419 @@
 ---
 import { pages } from '../metadata';
 import Site from '../layouts/Site.astro';
+
+// Sky position, radius, twinkle period and phase in seconds.
+const stars = [
+  [83, 53, 1, 5.4, 1.6],
+  [164, 49, 1.15, 8.3, 3],
+  [220, 79, 0.95, 6.7, 5.1],
+  [266, 30, 1.2, 7.2, 2.4],
+  [354, 43, 1, 6.1, 0.2],
+  [483, 36, 1.15, 8.6, 6.3],
+  [531, 75, 0.95, 5.8, 3.5],
+  [625, 33, 1.1, 7.7, 1.1],
+  [737, 51, 1.2, 6.4, 4.9],
+  [810, 57, 0.95, 8.1, 2.1],
+];
 ---
 
 <Site {...pages[404]}>
-  <article>
-    <div class="head">
-      <a class="back" href="/">
-        ← Home
-      </a>
-      <h1>Page not found</h1>
+  <div class="missing">
+    <div class="lake">
+      <svg
+        viewBox="0 0 880 340"
+        preserveAspectRatio="xMidYMid slice"
+        role="img"
+        aria-label="404 — Page not found. Nessie peeks out of a moonlit lake below distant castle ruins."
+      >
+        <linearGradient id="mist-fade" gradientUnits="userSpaceOnUse" x2="0" y1="46" y2="185">
+          <stop stop-color="#fff" />
+          <stop offset="45%" stop-color="#e9f2ff" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#90abce" stop-opacity="0.15" />
+        </linearGradient>
+        <defs>
+          <text id="digits" x="440" y="178" text-anchor="middle">
+            404
+          </text>
+          <radialGradient id="moonlight">
+            <stop stop-color="#dceaff" stop-opacity="0.62" />
+            <stop offset="35%" stop-color="#b9d5ff" stop-opacity="0.19" />
+            <stop offset="100%" stop-color="#97bfff" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="moon" cx="35%" cy="32%" r="72%">
+            <stop stop-color="#fffef4" />
+            <stop offset="100%" stop-color="#c4d6ef" />
+          </radialGradient>
+          <g id="landscape">
+            <g transform="translate(677 76)">
+              <circle r="76" fill="url(#moonlight)" />
+              <circle r="19" fill="url(#moon)" />
+              <path
+                fill="#687e9a"
+                opacity="0.15"
+                d="M-14-6Q-11-14-5-12L-4-9 0-8-1-4-6-2-7 3-12 1Z
+                  M3-13L8-12 9-9 14-7 13-2 9-3 7 1 3-1 5-6 2-8Z
+                  M-2 7L3 4 8 7 5 11 1 10-2 13-6 10Z"
+              />
+            </g>
+            <use href="#digits" y="14" fill="url(#mist-fade)" />
+            <g
+              id="castle"
+              transform="translate(27 21) scale(0.88)"
+              fill="#182942"
+              fill-rule="evenodd"
+            >
+              <!-- Rocky ridge, broken curtain wall and arched gate. -->
+              <path d="M126 143 147 135 156 134 164 128 178 126 187 121 210 125 223 131 235 133 242 139 252 141 262 149 281 158 288 192H126Z" />
+              <path
+                d="M158 138V115H162V118H166V116H169V122L174 124V114H183V129L207 128V111H211V114H215V117H219V116H223V121L228 125V112H231V109H234V113H239V119H241V140Z
+                M211 130V124Q215 117 219 124V131Z M232 122V116H235V122Z"
+              />
+              <!-- Keep with a collapsed corner and open window arches. -->
+              <path
+                d="M180 130V99H178V90H182V94H186V91H190V94H194V89H199V96H202V100H205V105H208V131Z
+                M184 108V102Q186 98 188 102V108Z M193 108V102Q195 98 197 102V108Z
+                M188 121V116Q190 111 192 116V121Z"
+              />
+              <path
+                fill="#3e5472"
+                d="M199 96H202V100H205V105H208V126L199 123Z M235 113H239V119H241V134L235 131Z"
+              />
+            </g>
+            <image href="/stillwater-shore.webp" width="880" height="340" />
+          </g>
+          <clipPath id="waterline">
+            <rect width="880" height="231" />
+          </clipPath>
+          <path
+            id="nessie"
+            transform="translate(-28 0)"
+            fill="#0b1422"
+            d="M667 231 C679 218 680 211 675 201 Q672 194 665 196
+              L654 198 Q648 198 648 193 Q648 190 653 189 L661 185
+              Q665 180 673 181 L677 176 Q679 179 677 183
+              C691 191 692 211 688 220 Q687 226 695 231 Z"
+          />
+          <linearGradient id="depth" gradientUnits="userSpaceOnUse" x2="0" y1="201" y2="294">
+            <stop stop-color="white" stop-opacity="0.55" />
+            <stop offset="45%" stop-color="white" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="white" stop-opacity="0" />
+          </linearGradient>
+          <mask id="water">
+            <rect y="201" width="880" height="94" fill="url(#depth)" />
+          </mask>
+          <filter
+            id="waves"
+            filterUnits="userSpaceOnUse"
+            x="-20"
+            y="0"
+            width="920"
+            height="320"
+            color-interpolation-filters="sRGB"
+          >
+            <!-- Move the hidden wave texture down to the waterline to distort only the reflection. -->
+            <feOffset in="SourceGraphic" dy="201" result="noise" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.6 0.5" result="soft" />
+            <feDisplacementMap
+              in="soft"
+              in2="noise"
+              scale="36"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          <clipPath id="noise-strip">
+            <rect width="880" height="108" />
+          </clipPath>
+        </defs>
+        <g fill="#e6f2ff" aria-hidden="true">
+          <path
+            stroke="#c7ddff"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            opacity="0.55"
+            d="M39 42h0 M112 31h0 M148 70h0 M184 36h0 M208 28h0 M235 68h0
+               M281 39h0 M308 23h0 M363 73h0 M391 38h0 M453 22h0 M521 54h0
+               M546 32h0 M602 24h0 M643 46h0 M704 31h0 M751 69h0 M789 27h0 M842 44h0"
+          />
+          <g class="stars">
+            {stars.map(([cx, cy, r, period, phase]) => (
+              <circle
+                cx={cx}
+                cy={cy}
+                r={r}
+                style={`animation-duration: ${period}s; animation-delay: -${phase}s`}
+              />
+            ))}
+          </g>
+        </g>
+        <use href="#landscape" />
+        <g mask="url(#water)" filter="url(#waves)">
+          <use href="#landscape" transform="translate(0 322) scale(1 -0.6)" />
+          <g transform="translate(0 462) scale(1 -1)" clip-path="url(#waterline)">
+            <use class="peek" href="#nessie" />
+          </g>
+          <g clip-path="url(#noise-strip)">
+            <image
+              class="current"
+              href="/waves.webp"
+              y="-64"
+              width="880"
+              height="192"
+              preserveAspectRatio="none"
+            />
+          </g>
+        </g>
+      </svg>
+      <svg
+        class="foreground"
+        viewBox="0 0 880 340"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g clip-path="url(#waterline)">
+          <use class="peek" href="#nessie" />
+        </g>
+        <path
+          class="wake"
+          transform="translate(-28 0)"
+          d="M658 230 C611 234 748 234 703 230 M663 236 Q680 238 699 236"
+          fill="none"
+          stroke="#a5c4e8"
+          stroke-opacity="0.55"
+        />
+        <g fill="none" stroke="#c6e2ff" stroke-width="1">
+          <ellipse class="ring" cx="205" cy="244" rx="42" ry="5" />
+          <ellipse class="ring disturbance" cx="652" cy="232" rx="55" ry="7" />
+        </g>
+      </svg>
     </div>
-    <div class="copy">
-      <p>This page doesn’t exist. It may have moved.</p>
-      <p>
-        <a href="/notes/">Browse all notes</a>
-      </p>
+    <h1>I may have overdone the fog.</h1>
+    <p>I can’t find this page either.</p>
+    <div class="links">
+      <a href="/">← Back home</a>
+      <a href="/notes/fog/">How I made the fog →</a>
     </div>
-  </article>
+  </div>
 </Site>
+
+<style>
+  /* Match the headline width and Crimson Pro Medium's vertical metrics during font loading. */
+  @font-face {
+    font-family: 'Lake Fallback';
+    src: local('Times New Roman'), local('Liberation Serif');
+    font-weight: 500;
+    size-adjust: 98.64%;
+    ascent-override: 90.89%;
+    descent-override: 21.78%;
+    line-gap-override: 0%;
+  }
+  .missing {
+    --serif: 'Crimson Pro', 'Lake Fallback', serif;
+    font-family: var(--sans);
+    min-height: calc(100svh - 248px);
+    padding: 76px 0 40px;
+    text-align: center;
+  }
+  .lake {
+    --sighting: 15s;
+    position: relative;
+    overflow: hidden;
+    height: clamp(min(216px, 59vw), 38.64vw, 340px);
+    background: url('/stillwater-404.webp') center / cover;
+  }
+  .lake svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font: 500 248px var(--serif);
+  }
+  .foreground {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .lake::before,
+  .lake::after {
+    content: '';
+    position: absolute;
+    /* Two matching tiles let the fog travel one full scene width before looping. */
+    inset: 15% -100% 30% 0;
+    background: url('/mist.webp') left top / 50% 100% repeat-x;
+    opacity: 0.88;
+  }
+  .ring {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .lake::after {
+    inset-block: 39% 26%;
+    opacity: 0.82;
+    scale: 1 -1;
+  }
+  .stars circle {
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stars circle {
+      animation-name: twinkle;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .lake::before {
+      animation: drift 72s linear infinite reverse;
+    }
+    .lake::after {
+      animation: drift 96s linear infinite;
+    }
+    /* The texture contains three identical 64-unit tiles. Advance by one per cycle. */
+    .current {
+      animation: swell 28s linear infinite;
+    }
+    .ring {
+      animation: spread 7s ease-out infinite;
+    }
+    .peek {
+      animation: peek var(--sighting) ease-in-out infinite;
+    }
+    .wake {
+      animation: wake var(--sighting) ease-in-out infinite;
+    }
+    .disturbance {
+      animation: disturbance var(--sighting) ease-out infinite;
+    }
+  }
+  /* The first ten seconds include surfacing and diving, followed by five underwater. */
+  @keyframes peek {
+    0%,
+    66.666667%,
+    100% {
+      transform: translateY(55px);
+    }
+    8%,
+    58.666667% {
+      transform: translateY(0);
+    }
+    33.333333% {
+      transform: translateY(3px);
+    }
+  }
+  @keyframes wake {
+    0%,
+    69.333333%,
+    100% {
+      opacity: 0;
+    }
+    4%,
+    63.333333% {
+      opacity: 1;
+    }
+  }
+  @keyframes disturbance {
+    0%,
+    63.333333% {
+      transform: scale(0.12);
+      opacity: 0;
+    }
+    3%,
+    66.333333% {
+      opacity: 0.65;
+    }
+    20%,
+    83.333333%,
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.32;
+    }
+    45% {
+      opacity: 0.88;
+    }
+  }
+  @keyframes swell {
+    to {
+      transform: translateY(64px);
+    }
+  }
+  @keyframes spread {
+    0% {
+      transform: scale(0.08);
+    }
+    8% {
+      opacity: 0.65;
+    }
+    55%,
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  h1 {
+    font: 500 54px/58px var(--serif);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p {
+    margin-top: 16px;
+    color: #bdbdbd;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 32px;
+    margin-top: 24px;
+    font-weight: 500;
+  }
+  a {
+    padding: 10px 0;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    text-underline-offset: 6px;
+  }
+  a:last-child {
+    color: #83aaff;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  @media (max-width: 800px) {
+    .missing {
+      min-height: calc(100svh - 172px);
+      padding-top: 48px;
+    }
+    .lake {
+      margin: 0 -24px 12px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 42px;
+    }
+    p {
+      font-size: 16px;
+    }
+    .links {
+      column-gap: 20px;
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 319px) {
+    .links {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

@@ -14,7 +14,10 @@ test('the sitemap includes all published pages', async () => {
 test('a missing page links back to the site', async () => {
   const html = await Bun.file('dist/404.html').text();
   expect(html).toContain('Page not found');
-  expect(html).toContain('href="/notes/"');
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  expect(main).toContain('href="/"');
+  expect(main).toContain('href="/notes/fog/"');
+  expect(pages).toContain('notes/fog/index.html');
 });
 
 for (const page of pages)
