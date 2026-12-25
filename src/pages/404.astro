@@ -211,8 +211,8 @@ const stars = [
   .missing {
     --serif: 'Crimson Pro', 'Lake Fallback', serif;
     font-family: var(--sans);
-    min-height: calc(100svh - 248px);
-    padding: 76px 0 40px;
+    min-height: calc(100svh - var(--header-height) - var(--footer-height));
+    padding-top: var(--edge-gap);
     text-align: center;
   }
   .lake {
@@ -376,7 +376,6 @@ const stars = [
     justify-content: center;
     gap: 0 32px;
     margin-top: 24px;
-    font-weight: 500;
   }
   a {
     padding: 10px 0;
@@ -391,10 +390,6 @@ const stars = [
     text-decoration-color: currentColor;
   }
   @media (max-width: 800px) {
-    .missing {
-      min-height: calc(100svh - 172px);
-      padding-top: 48px;
-    }
     .lake {
       margin: 0 -24px 12px;
     }
@@ -407,7 +402,6 @@ const stars = [
     }
     .links {
       column-gap: 20px;
-      font-size: 15px;
     }
   }
   @media (max-width: 319px) {
