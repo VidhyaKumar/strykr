@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Field notes',
+    title: 'Under the hood',
     description:
       'VK writes about building web apps, browser games and AI tools, from real-time Auslan recognition to rendering a 3D world.',
   },
