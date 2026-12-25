@@ -7,7 +7,7 @@ export const pages = {
   notes: {
     title: 'All notes',
     description:
-      'Browse all of VK’s field notes on software development, machine learning, graphics and browser performance.',
+      'Browse all of VK’s notes on software development, machine learning, graphics and browser performance.',
   },
   privacy: {
     title: 'Privacy',

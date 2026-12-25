@@ -8,7 +8,7 @@ const notes = await getNotes();
   <h1>{archive ? 'All notes' : 'Under the hood'}</h1>
   <p>Exploring software development and agentic AI, by VK.</p>
 </div>
-<section aria-label="Field notes">
+<section aria-label="Notes">
   {(archive ? notes : notes.slice(0, 4)).map(({ id, data }) => (
     <a class="entry" href={`/notes/${id}/`}>
       <strong>{data.title}</strong>
