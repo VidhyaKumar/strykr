@@ -35,9 +35,12 @@ Only `dist/` contains the deployable site. The original prototype is in `referen
 
 ## Deploy to Cloudflare Workers
 
-Run `bun run deploy --dry-run` to rebuild the site and validate the static assets locally.
+Cloudflare Workers Builds runs `bun run build` on each push. Both deployment commands use the `web` Worker defined in `cloudflare.config.ts`.
+
+- On `main`, `bunx cf deploy dist` publishes to https://strykr.dev.
+- On other branches, `bunx cf previews deploy dist` creates or updates a preview protected by Cloudflare Access.
+
+Run `bun run deploy --dry-run` to rebuild and validate the static assets locally. To publish production manually, follow these steps.
 
 1. Sign in with `bunx cf login` if needed.
-2. Run `bun run deploy` to rebuild and publish `dist/` to the `strykr` Worker.
-
-The Worker name comes from `package.json`. Configure the custom domain separately in Cloudflare. Astro uses `https://strykr.dev` to generate site URLs.
+2. Run `bun run deploy` to rebuild and publish `dist/` to the `web` Worker.
