@@ -14,18 +14,20 @@ interface Props {
   <slot />
 </div>
 <script>
+  import { copyFeedback } from './copy-feedback';
+
   for (const button of document.querySelectorAll<HTMLButtonElement>('.codehead button')) {
+    const show = copyFeedback(button);
     button.addEventListener('click', async () => {
       const pre = button.closest('.code')?.querySelector('pre');
       if (!pre) return;
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        button.textContent = 'Copied';
+        show('Copied');
       } catch {
         window.getSelection()?.selectAllChildren(pre);
-        button.textContent = 'Code selected';
+        show('Code selected');
       }
-      setTimeout(() => (button.textContent = 'Copy'), 1800);
     });
   }
 </script>

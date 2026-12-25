@@ -10,7 +10,7 @@ Run `bun run check` to run `bun lint`, `bun fmt --check` and `astro check`.
 
 ## Write a note
 
-Create `notes/my-slug.mdx`. The filename becomes `/notes/my-slug/`.
+Create `notes/my-slug.mdx`. The filename becomes `/notes/my-slug/`. Subfolders become part of the URL.
 
 ```mdx
 ---

@@ -11,6 +11,12 @@ test('the sitemap includes all published pages', async () => {
   for (const page of pages) expect(xml).toContain(`<loc>${origin}/${page.slice(0, -10)}</loc>`);
 });
 
+test('a missing page links back to the site', async () => {
+  const html = await Bun.file('dist/404.html').text();
+  expect(html).toContain('Page not found');
+  expect(html).toContain('href="/notes/"');
+});
+
 for (const page of pages)
   test(page, async () => {
     const html = await Bun.file('dist/' + page).text();
