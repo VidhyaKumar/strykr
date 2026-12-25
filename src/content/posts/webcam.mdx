@@ -1,0 +1,19 @@
+---
+title: How we test a webcam without video
+category: Testing
+date: 2026-11-10
+app: trackable
+description: A camera test should work on a machine with no camera. For gesture tests, a short sequence of hand positions is enough.
+---
+
+Take a wave and keep just the coordinates of each joint and the time of each observation. Now the same movement can run through the recogniser twice, down to the last fingertip.
+
+## Replaying hand positions
+
+Feed the samples into the same function that normally receives the detector’s output. Start with a complete wave. Then replay it with a gap in the middle, followed by a stretch where no hands are visible.
+
+The gap tests whether a short interruption loses the movement. The empty stretch tests whether an old prediction stays on screen after the signer has stopped.
+
+## What the replay misses
+
+Coordinates begin after detection. They tell us little about glare, motion blur or a sleeve covering the wrist. Keep a separate camera check for those cases and use replays to isolate changes further along the pipeline.

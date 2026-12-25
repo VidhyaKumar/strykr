@@ -1,0 +1,24 @@
+---
+import { formatDate, getPosts } from '../posts';
+const { archive = false } = Astro.props;
+const posts = await getPosts();
+---
+
+<div class="intro">
+  <h1>{archive ? 'All posts' : 'Dev blog'}</h1>
+  <p>Notes on building small apps, by VK.</p>
+</div>
+<section aria-label="Posts">
+  {(archive ? posts : posts.slice(0, 4)).map(({ id, data }) => (
+    <a class="entry" href={`/posts/${id}/`}>
+      <strong>{data.title}</strong>
+      <div class="meta">
+        <span>{data.category}</span>
+        <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+      </div>
+    </a>
+  ))}
+</section>
+<a class="more" href={archive ? '/' : '/posts/'}>
+  {archive ? '← Home' : 'All posts →'}
+</a>

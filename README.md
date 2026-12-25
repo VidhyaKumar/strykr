@@ -1,0 +1,43 @@
+# strykr.dev
+
+Run `bun install` and `bun run dev` to edit the site. Astro requires Node.js 22.23.4 or newer.
+
+## Write a post
+
+Create `src/content/posts/my-slug.mdx`. The filename becomes `/posts/my-slug/`.
+
+```mdx
+---
+title: A short title
+date: 2026-12-25
+category: Development
+description: This appears as the opening paragraph, page description and RSS summary.
+app: trackable
+---
+
+Continue the article here.
+```
+
+Omit `app` for an unrelated post. App keys and card content live in `src/apps.ts`. See `auslan.mdx` for a named code block with a copy button and a full-width illustration.
+
+All MDX files in this folder are included in the build, including future dates. The newest four appear on the homepage. Each app card opens its latest article.
+
+## Verify a release
+
+1. Run `bun run check`.
+2. Run `bun run build`.
+3. Run `bun run preview --host 127.0.0.1` on port 4321.
+4. Run `bun run audit:site` with Chrome installed. Set `CHROME_PATH` if Chrome is outside the default installation directory.
+
+The audit checks all built pages with the mobile and desktop Lighthouse presets. It saves HTML reports under `reports/` and exits unsuccessfully for any category below 100. Use `bun run audit:site / /posts/auslan/` to check specific routes.
+
+Only `dist/` contains the deployable site. The original prototype is in `reference/index.html`.
+
+## Deploy to Cloudflare Workers
+
+Run `bun run deploy --dry-run` to rebuild the site and validate the static assets locally.
+
+1. Sign in with `bunx cf login` if needed.
+2. Run `bun run deploy` to rebuild and publish `dist/` to the `strykr` Worker.
+
+The Worker name comes from `package.json`. Configure the custom domain separately in Cloudflare. Astro uses `https://strykr.dev` to generate site URLs.

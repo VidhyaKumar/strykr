@@ -1,0 +1,73 @@
+---
+import Site from '../layouts/Site.astro';
+import PostList from '../components/PostList.astro';
+import { apps } from '../apps';
+import { getPosts } from '../posts';
+const posts = await getPosts();
+---
+
+<Site title="Dev blog">
+  <PostList />
+  <section class="cards" aria-label="Apps">
+    {Object.entries(apps).map(([id, app]) => {
+      const latest = posts.find((post) => post.data.app === id);
+      return (
+        <a
+          class="card"
+          id={id}
+          href={latest ? `/posts/${latest.id}/` : undefined}
+          style={`--accent:${app.color};--pattern:url(/apps/${id}-pattern.svg)`}
+        >
+          <img alt="" class="icon" style={{ background: app.background }} src={`/apps/${id}.svg`} />
+          <span>{app.name}</span>
+          <small>
+            {app.description[0]}
+            <br />
+            {app.description[1]}
+          </small>
+        </a>
+      );
+    })}
+  </section>
+</Site>
+
+<script>
+  for (const card of document.querySelectorAll<HTMLAnchorElement>('.card')) {
+    let frame = 0;
+
+    function easePattern() {
+      cancelAnimationFrame(frame);
+      const pattern = card
+        .getAnimations({ subtree: true })
+        .find((animation) => animation instanceof CSSAnimation);
+      // Reduced motion removes the background animation entirely.
+      if (!pattern) return;
+
+      const target = card.matches(':hover, :focus-visible') ? 1 : 0;
+      const start = pattern.playState === 'paused' ? 0 : pattern.playbackRate;
+      if (start === target) {
+        if (!target) pattern.pause();
+        return;
+      }
+
+      const duration = target ? 400 : 600;
+      const began = performance.now();
+      pattern.playbackRate = start;
+      pattern.play();
+
+      // Change speed without restarting the loop, even when hover reverses mid-ramp.
+      const tick = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - began) / duration));
+        const eased = t * t * (3 - 2 * t);
+        pattern.playbackRate = start + (target - start) * eased;
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else if (!target) pattern.pause();
+      };
+      frame = requestAnimationFrame(tick);
+    }
+
+    for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+      card.addEventListener(event, easePattern);
+    }
+  }
+</script>

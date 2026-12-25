@@ -1,0 +1,27 @@
+{
+  "name": "strykr",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "astro check",
+    "audit:site": "node scripts/audit.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "deploy": "bun run build && cf deploy dist",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "6"
+  }
+}

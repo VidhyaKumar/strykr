@@ -1,0 +1,24 @@
+---
+title: Drawing fog with a single shader
+category: Rendering
+date: 2026-11-02
+app: stillwater
+description: In Stillwater, the far shore fades into the sky. The shader uses the distance from the camera to decide how much of each tree to show.
+---
+
+Pick a tree close to the water. Its trunk should be sharp from the near bank, barely visible from the far bank and somewhere in between as you walk along the shore.
+
+## Blending by distance
+
+A fragment shader can use the distance to the camera as a mixing weight. Give the fog a start and end distance in the same units as the scene.
+
+```glsl
+float haze = smoothstep(fogStart, fogEnd, distanceToCamera);
+vec3 colour = mix(surfaceColour, fogColour, haze);
+```
+
+The curve flattens near both ends. That softens the boundary where a clear surface first starts to pick up the colour of the air.
+
+## Check the horizon
+
+Look at the most distant trees against the sky. If their outlines remain visible at full fog, compare the fog colour with the sky at the horizon. Even a slight mismatch can draw a dark line all the way across the lake.

@@ -1,0 +1,19 @@
+---
+title: Saving a reading list offline
+category: Storage
+date: 2026-11-19
+app: folio
+description: A saved link is little help on a train with no signal. Folio keeps a readable copy alongside the URL.
+---
+
+The awkward case is a connection that drops halfway through a save. The title has arrived, the link looks fine and the body is missing. The reader only discovers the gap when they try to open it underground.
+
+## When is a page ready?
+
+Store the URL, title and extracted text together in one IndexedDB transaction. Show the offline indicator once the transaction completes. If the write fails, keep the bookmark and offer a retry.
+
+Images can take longer. A text-only copy is still useful if the reader knows which parts will need a connection.
+
+## Try a cold start
+
+Save a page, close every tab, go offline and reopen the app. This catches a second failure that a warm tab hides. The saved text can be intact while the browser has no local copy of the interface needed to read it.

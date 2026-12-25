@@ -1,0 +1,25 @@
+---
+title: A timer that survives sleep
+category: Development
+date: 2026-11-27
+app: tempo
+description: When a laptop sleeps, a timer can miss thousands of ticks. Tempo only needs to remember when the session ends.
+---
+
+Start a 25-minute session, close the lid after five minutes and come back ten minutes later. A countdown that subtracts one on every tick may still show twenty minutes. The clock says ten.
+
+## Saving the deadline
+
+Save the end time when the session starts. Every time the display refreshes, compute the remaining seconds from that deadline.
+
+```ts
+function secondsLeft(end: number) {
+  return Math.max(0, Math.ceil((end - Date.now()) / 1000));
+}
+```
+
+Refresh when the tab becomes visible again. If the deadline has passed, mark the session complete once, even if several refreshes arrive together.
+
+## A pause is different
+
+An intentional pause should freeze the remaining duration. Save that duration and discard the deadline. On resume, add the saved duration to the current time to get a new deadline.

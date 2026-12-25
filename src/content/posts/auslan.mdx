@@ -1,0 +1,47 @@
+---
+title: Teaching a browser to recognise Auslan
+category: Machine learning
+date: 2026-12-21
+app: trackable
+description: A webcam delivers a stream of frames. A sign can span dozens of them. How do you keep the preview responsive while the browser looks for a familiar movement?
+---
+
+import CodeBlock from '../../components/CodeBlock.astro';
+
+Imagine waving at the camera. Freeze the video halfway through and you’ll see an open palm. Was your hand moving to the left or the right? To tell, you need at least one more frame.
+
+## Reading hands from a webcam
+
+In this example, `readFrame` collects the positions of the wrist and finger joints. Each time it finds a hand, it adds those points to a short history and drops the oldest sample.
+
+<CodeBlock file="motion.ts">
+
+```ts
+const trail = [];
+async function readFrame(video) {
+  const hands = await detectHands(video);
+  if (!hands.length) return;
+  trail.push(hands[0]);
+  if (trail.length > 12) trail.shift();
+}
+```
+
+</CodeBlock>
+
+<figure>
+  <div class="wave">
+    <img
+      src="/wave.svg"
+      width="880"
+      height="332"
+      alt="Three hand skeletons showing a wave from left to right, with fingertips marked in orange."
+    />
+  </div>
+  <figcaption>
+    Three frames from an illustrated wave. Follow the orange fingertips from left to right.
+  </figcaption>
+</figure>
+
+## What I’d do differently
+
+I’d keep a timestamp with each sample. Twelve frames can cover a quick flick or a slow sweep, depending on how often the browser finishes a detection. With timestamps, the model could tell those speeds apart.

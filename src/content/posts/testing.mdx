@@ -1,0 +1,19 @@
+---
+title: What we measure before shipping a game
+category: Testing
+date: 2026-12-14
+app: stillwater
+description: A smooth average can hide a slow frame. The moment a player opens a door or turns on a light is exactly when that pause matters.
+---
+
+Consider a second of play with 59 short frames and one that takes 100 milliseconds. The counter still says 60 fps. For a tenth of that second the view didn’t move.
+
+## Give the run a route
+
+Start by the water, turn toward the trees, walk to the bank and switch on the flashlight. Repeat the same route without reloading. The first lap includes setup costs. The second makes it easier to spot work that repeats every time the trees come into view.
+
+Record the time between frames and mark the instant of each input. Keep the slowest frames alongside the median. A single stall can disappear even from a percentile summary.
+
+## Read the trace backwards
+
+Find the longest gap and look at what the player did just before it. That gives the next test a precise starting point, like switching on the light while standing still.

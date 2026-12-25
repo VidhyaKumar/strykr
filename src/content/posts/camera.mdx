@@ -1,0 +1,19 @@
+---
+title: Keeping the camera responsive during inference
+category: Performance
+date: 2026-12-08
+app: trackable
+description: When the camera produces frames faster than the model can process them, adding every frame to a queue leaves the preview behind.
+---
+
+At 30 frames a second, the camera has another image ready about every 33 milliseconds. Give a detector 100 milliseconds per image and it can finish only ten of them each second. A queue grows by about twenty images a second.
+
+## Deciding when to skip a frame
+
+Let the video element play continuously. When the detector finishes, take the newest available frame. If the video hasn’t advanced, wait for the next frame callback.
+
+That leaves a small but important detail. Record the capture time with each result. Two neighbouring samples can be very different distances apart in time.
+
+## Watch the age of a result
+
+Move a hand across the preview and stop abruptly. If the overlay keeps travelling after the hand stops, compare the capture time with the time the overlay was drawn. That delay is what the person in front of the camera feels.

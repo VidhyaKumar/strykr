@@ -1,0 +1,19 @@
+---
+title: Why the first flashlight frame stuttered
+category: Rendering
+date: 2026-12-20
+app: stillwater
+description: The flashlight worked smoothly the second time we switched it on. The first click was a different story.
+---
+
+A useful clue is what happens when you stand still. Face the same patch of ground, switch the light off, then switch it on again. If the hitch disappears, the cost probably belongs to something that happens once.
+
+## Warming up the shader
+
+A surface lit by a spotlight can need a different shader program from the same surface in daylight. The first time the renderer sees that combination, it may have to compile and link the program before it can draw the ground.
+
+Try one pass with the flashlight enabled while the loading screen is still visible. Aim it at the materials the player will see first. A pass that only draws the sky can leave the ground shader cold.
+
+## Where the pause goes
+
+Warm-up moves work into startup. Time both the wait to enter the world and the first flashlight frame after a fresh load. A faster click is a poor bargain if it adds a long wait to every visit.
