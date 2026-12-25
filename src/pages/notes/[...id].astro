@@ -20,7 +20,7 @@ const { Content } = await render(note);
   <article>
     <div class="head">
       <a class="back" href="/notes/">
-        ← All notes
+        <span class="arrow">←</span> All notes
       </a>
       <h1>{title}</h1>
       <div class="meta">
@@ -49,7 +49,9 @@ const { Content } = await render(note);
     {adjacent && (
       <a class="prev" href={`/notes/${adjacent.id}/`}>
         <small>{older ? 'Previous' : 'Newer'} note</small>
-        <span>{adjacent.data.title} →</span>
+        <span>
+          {adjacent.data.title} <span class="arrow">→</span>
+        </span>
       </a>
     )}
   </article>

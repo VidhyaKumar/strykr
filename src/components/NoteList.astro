@@ -20,5 +20,13 @@ const notes = await getNotes();
   ))}
 </section>
 <a class="more" href={archive ? '/' : '/notes/'}>
-  {archive ? '← Home' : 'All notes →'}
+  {archive ? (
+    <>
+      <span class="arrow">←</span> Home
+    </>
+  ) : (
+    <>
+      All notes <span class="arrow">→</span>
+    </>
+  )}
 </a>

@@ -33,6 +33,7 @@ const notes = await getNotes();
 </Site>
 
 <script>
+  const hover = matchMedia('(hover: hover)');
   for (const card of document.querySelectorAll<HTMLAnchorElement>('.card')) {
     let frame = 0;
 
@@ -44,7 +45,8 @@ const notes = await getNotes();
       // Reduced motion removes the background animation entirely.
       if (!pattern) return;
 
-      const target = card.matches(':hover, :focus-visible') ? 1 : 0;
+      const target =
+        card.matches(':focus-visible') || (hover.matches && card.matches(':hover')) ? 1 : 0;
       const start = pattern.playState === 'paused' ? 0 : pattern.playbackRate;
       if (start === target) {
         if (!target) pattern.pause();
@@ -67,6 +69,7 @@ const notes = await getNotes();
       frame = requestAnimationFrame(tick);
     }
 
+    hover.addEventListener('change', easePattern);
     for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
       card.addEventListener(event, easePattern);
     }
