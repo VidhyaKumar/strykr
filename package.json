@@ -7,8 +7,9 @@
     "audit:site": "node scripts/audit.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "bun run build && cf deploy dist",
-    "preview": "astro preview"
+    "deploy": "bun run build && bun scripts/deploy.ts",
+    "preview": "astro preview",
+    "audit:production": "node scripts/audit.mjs --production"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",

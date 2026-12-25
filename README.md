@@ -51,3 +51,17 @@ Run `bun run deploy --dry-run` to rebuild and validate the static assets locally
 
 1. Sign in with `bunx cf login` if needed.
 2. Run `bun run deploy` to rebuild and publish `dist/` to the `web` Worker.
+
+## Production Lighthouse
+
+After Cloudflare reports a successful `Workers Builds: web` check on main,
+[Production Lighthouse](https://github.com/VidhyaKumar/strykr/actions/workflows/lighthouse.yml)
+audits every built page at https://strykr.dev on mobile and desktop.
+Any category below 100 fails the run. The summary lists results by device and route.
+Download the HTML reports from the run’s artifacts for up to 14 days.
+
+Use **Run workflow** on main to recheck production without deploying.
+Manual `bun run deploy` runs the same checks locally after publishing, except with
+`--dry-run`. Install Chrome or set `CHROME_PATH` first. Run `bun run audit:production`
+after building to save reports in `reports/production/`. A failed audit leaves
+the deployment live. Direct Cloudflare dashboard changes bypass both triggers.
