@@ -191,8 +191,12 @@ const stars = [
     <h1>I may have overdone the fog.</h1>
     <p>I can’t find this page either.</p>
     <div class="links">
-      <a href="/">← Back home</a>
-      <a href="/notes/fog/">How I made the fog →</a>
+      <a href="/">
+        <span class="arrow">←</span> Back home
+      </a>
+      <a href="/notes/fog/">
+        How I made the fog <span class="arrow">→</span>
+      </a>
     </div>
   </div>
 </Site>
@@ -211,8 +215,8 @@ const stars = [
   .missing {
     --serif: 'Crimson Pro', 'Lake Fallback', serif;
     font-family: var(--sans);
-    min-height: calc(100svh - 248px);
-    padding: 76px 0 40px;
+    min-height: calc(100svh - var(--header-height) - var(--footer-height));
+    padding-top: var(--edge-gap);
     text-align: center;
   }
   .lake {
@@ -360,15 +364,15 @@ const stars = [
     }
   }
   h1 {
-    font: 500 54px/58px var(--serif);
+    font: 500 3.375rem/1.1 var(--serif);
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
   p {
     margin-top: 16px;
-    color: #bdbdbd;
-    font-size: 18px;
-    line-height: 26px;
+    color: var(--color-text-supporting);
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
   .links {
     display: flex;
@@ -376,41 +380,40 @@ const stars = [
     justify-content: center;
     gap: 0 32px;
     margin-top: 24px;
-    font-weight: 500;
   }
   a {
     padding: 10px 0;
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    text-decoration-thickness: 1px;
     text-underline-offset: 6px;
   }
   a:last-child {
-    color: #83aaff;
+    color: var(--color-accent-text);
   }
-  a:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-color: currentColor;
+    }
   }
   @media (max-width: 800px) {
-    .missing {
-      min-height: calc(100svh - 172px);
-      padding-top: 48px;
-    }
     .lake {
       margin: 0 -24px 12px;
     }
     h1 {
-      font-size: 40px;
-      line-height: 42px;
+      font-size: 2.5rem;
     }
     p {
-      font-size: 16px;
+      font-size: 1rem;
     }
     .links {
       column-gap: 20px;
-      font-size: 15px;
     }
   }
-  @media (max-width: 319px) {
+  @container (max-width: 16.5rem) {
+    h1 {
+      line-height: 1.4;
+    }
     .links {
       flex-direction: column;
       align-items: center;

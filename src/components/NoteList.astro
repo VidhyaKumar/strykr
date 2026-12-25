@@ -9,16 +9,24 @@ const notes = await getNotes();
   <p>Exploring software development and agentic AI, by VK.</p>
 </div>
 <section aria-label="Notes">
-  {(archive ? notes : notes.slice(0, 4)).map(({ id, data }) => (
+  {(archive ? notes : notes.slice(0, 6)).map(({ id, data }) => (
     <a class="entry" href={`/notes/${id}/`}>
       <strong>{data.title}</strong>
       <div class="meta">
-        <span>{data.category}</span>
+        {archive && <span>{data.category}</span>}
         <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
       </div>
     </a>
   ))}
 </section>
 <a class="more" href={archive ? '/' : '/notes/'}>
-  {archive ? '← Home' : 'All notes →'}
+  {archive ? (
+    <>
+      <span class="arrow">←</span> Home
+    </>
+  ) : (
+    <>
+      All notes <span class="arrow">→</span>
+    </>
+  )}
 </a>
