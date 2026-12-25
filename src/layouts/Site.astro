@@ -87,6 +87,15 @@ const schema = {
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
     <link rel="preload" href="/fonts/crimson.woff2" as="font" type="font/woff2" crossorigin />
+    {(slug === 'home' || slug === 'notes') && (
+      <link
+        rel="preload"
+        href="/fonts/crimson-medium.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin
+      />
+    )}
     <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="strykr.dev" href="/rss.xml" />

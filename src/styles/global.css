@@ -23,11 +23,40 @@
   src: url(/fonts/geist-mono.woff2) format('woff2');
 }
 
+/* Match text widths during font loading to keep line breaks stable. */
+@font-face {
+  font-family: 'Crimson Regular Fallback';
+  src: local('Georgia');
+  size-adjust: 90.2%;
+}
+@font-face {
+  font-family: 'Geist Body Fallback';
+  src: local('Helvetica Neue');
+  size-adjust: 101.8%;
+}
+@font-face {
+  font-family: 'Geist Arial Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+}
+@font-face {
+  font-family: 'Crimson Medium Fallback';
+  font-weight: 500;
+  src: local('Georgia');
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial');
+  size-adjust: 101.74%;
+}
+
 * {
   box-sizing: border-box;
 }
 :root {
   color-scheme: dark;
+  --sans: Geist, 'Geist Fallback', sans-serif;
   --serif: 'Crimson Pro', Georgia, serif;
   --mono: 'Geist Mono', monospace;
   --rule: 1px solid #303030;
@@ -110,14 +139,13 @@ h1 {
   padding: 64px 0 40px;
 }
 .intro p {
-  font:
-    17px/26px Geist,
-    sans-serif;
+  font: 17px/26px var(--sans);
   color: var(--muted);
   letter-spacing: -0.01em;
   margin-top: 10px;
 }
 .entry {
+  --serif: 'Crimson Pro', 'Crimson Medium Fallback', serif;
   min-height: 72px;
   border-top: var(--rule);
   gap: 17px;
@@ -197,7 +225,7 @@ time {
     ),
     linear-gradient(#191919, #151515);
   border: var(--rule);
-  font: 500 16px/22px Geist;
+  font: 500 16px/22px var(--sans);
   letter-spacing: -0.025em;
 }
 .card::before {
@@ -269,7 +297,7 @@ time {
 .card small {
   display: block;
   color: #bababa;
-  font: 14px/20px Geist;
+  font: 14px/20px var(--sans);
   letter-spacing: -0.01em;
   margin-top: 6px;
 }
@@ -294,13 +322,15 @@ time {
     --ring-center: calc(50% - 39px);
   }
   .card small {
-    font: 13px/18px Geist;
+    font: 13px/18px var(--sans);
     margin-top: 5px;
   }
 }
 article {
+  --serif: 'Crimson Pro', 'Crimson Regular Fallback', serif;
+  --sans: Geist, 'Geist Body Fallback', 'Geist Arial Fallback', sans-serif;
   color: #d0d0d0;
-  font: 18px/30px Geist;
+  font: 18px/30px var(--sans);
 }
 .head {
   padding: 64px 0 48px;
@@ -338,7 +368,7 @@ article {
 .back,
 .prev small {
   color: var(--muted);
-  font: 15px/24px Geist;
+  font: 15px/24px var(--sans);
   width: fit-content;
 }
 
@@ -364,7 +394,7 @@ code {
   margin-top: 36px;
 }
 .codehead {
-  font: 14px/20px Geist;
+  font: 14px/20px var(--sans);
   margin-bottom: 18px;
 }
 .codehead span,
@@ -382,7 +412,7 @@ figure {
   margin-top: 40px;
 }
 figcaption {
-  font: 14px/22px Geist;
+  font: 14px/22px var(--sans);
   margin-top: 14px;
 }
 .related {
@@ -397,12 +427,12 @@ figcaption {
   flex: none;
 }
 .related strong {
-  font: 500 17px/26px Geist;
+  font: 500 17px/26px var(--sans);
   color: #f5f5f5;
 }
 .related small {
   display: block;
-  font: 15px/24px Geist;
+  font: 15px/24px var(--sans);
 }
 .prev {
   border-block: var(--rule);
@@ -442,7 +472,10 @@ figcaption {
     margin-top: 8px;
   }
   article {
-    font: 17px/28px Geist;
+    font: 17px/28px var(--sans);
+  }
+  .copy > p:not(:first-child) {
+    letter-spacing: -0.003em;
   }
   .head {
     padding: 32px 0;
@@ -506,6 +539,7 @@ figcaption {
   display: block;
 }
 .prev span {
+  --serif: 'Crimson Pro', 'Crimson Medium Fallback', serif;
   text-wrap: balance;
 }
 h1,
@@ -592,6 +626,7 @@ pre code {
 @media (max-width: 800px) {
   .copy > p:first-child {
     font: 20px/30px var(--serif);
+    letter-spacing: -0.005em;
   }
   .related {
     padding: 40px 0 32px;
