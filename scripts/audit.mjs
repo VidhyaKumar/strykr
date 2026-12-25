@@ -1,6 +1,6 @@
 import { launch } from 'chrome-launcher';
 import lighthouse, { desktopConfig } from 'lighthouse';
-import { appendFileSync, globSync, mkdirSync, writeFileSync } from 'node:fs';
+import { globSync, mkdirSync, writeFileSync } from 'node:fs';
 import { failures } from './audit-result.mjs';
 
 const args = process.argv.slice(2);
@@ -30,12 +30,9 @@ try {
       );
       console.log(device, route, scores);
       const issues = failures(lhr, origin + route);
-      const result = `${device} ${route} — ${issues.length ? issues.join(', ') : '100 in all categories'}`;
-      if (process.env.GITHUB_STEP_SUMMARY)
-        appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${result}\n`);
       if (!issues.length) continue;
       process.exitCode = 1;
-      console.error(process.env.GITHUB_ACTIONS ? '::error::' + result : result);
+      console.error(`${device} ${route} — ${issues.join(', ')}`);
       for (const category of Object.values(lhr.categories)) {
         if (category.score === 1) continue;
         for (const ref of category.auditRefs) {
