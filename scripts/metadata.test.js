@@ -15,7 +15,7 @@ for (const page of pages)
   test(page, async () => {
     const html = await Bun.file('dist/' + page).text();
     const url = origin + '/' + page.slice(0, -10);
-    const post = page.startsWith('posts/') && page !== 'posts/index.html';
+    const post = page.startsWith('notes/') && page !== 'notes/index.html';
     const meta = {};
     new HTMLRewriter()
       .on('meta', {

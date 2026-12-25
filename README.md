@@ -4,7 +4,7 @@ Run `bun install` and `bun run dev` to edit the site. Astro requires Node.js 22.
 
 ## Write a post
 
-Create `src/content/posts/my-slug.mdx`. The filename becomes `/posts/my-slug/`.
+Create `notes/my-slug.mdx`. The filename becomes `/notes/my-slug/`.
 
 ```mdx
 ---
@@ -18,7 +18,7 @@ app: trackable
 Continue the article here.
 ```
 
-Omit `app` for an unrelated post. App keys and card content live in `src/apps.ts`. See `auslan.mdx` for a named code block with a copy button and a full-width illustration.
+Omit `app` for an unrelated post. App keys and card content live in `src/apps.ts`. See `notes/auslan.mdx` for a named code block with a copy button and a full-width illustration.
 
 All MDX files in this folder are included in the build, including future dates. The newest four appear on the homepage. Each app card opens its latest article.
 
@@ -30,7 +30,7 @@ All MDX files in this folder are included in the build, including future dates. 
 4. Run `bun run preview --host 127.0.0.1` on port 4321.
 5. Run `bun run audit:site` with Chrome installed. Set `CHROME_PATH` if Chrome is outside the default installation directory.
 
-The audit checks all built pages with the mobile and desktop Lighthouse presets. It saves HTML reports under `reports/` and exits unsuccessfully for any category below 100. Use `bun run audit:site / /posts/auslan/` to check specific routes.
+The audit checks all built pages with the mobile and desktop Lighthouse presets. It saves HTML reports under `reports/` and exits unsuccessfully for any category below 100. Use `bun run audit:site / /notes/auslan/` to check specific routes.
 
 Only `dist/` contains the deployable site. The original prototype is in `reference/index.html`.
 

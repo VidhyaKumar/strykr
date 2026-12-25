@@ -19,8 +19,8 @@ const { Content } = await render(post);
 <Site title={title} description={description} article={post.data}>
   <article>
     <div class="head">
-      <a class="back" href="/posts/">
-        ← All posts
+      <a class="back" href="/notes/">
+        ← All notes
       </a>
       <h1>{title}</h1>
       <div class="meta">
@@ -47,7 +47,7 @@ const { Content } = await render(post);
       </a>
     )}
     {adjacent && (
-      <a class="prev" href={`/posts/${adjacent.id}/`}>
+      <a class="prev" href={`/notes/${adjacent.id}/`}>
         <small>{older ? 'Previous' : 'Newer'} post</small>
         <span>{adjacent.data.title} →</span>
       </a>

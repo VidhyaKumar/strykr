@@ -6,7 +6,7 @@ import { renderCard } from '../../social-card';
 export async function getStaticPaths() {
   return [
     ...Object.entries(pages).map(([slug, props]) => ({ params: { slug }, props })),
-    ...(await getPosts()).map(({ id, data }) => ({ params: { slug: 'posts/' + id }, props: data })),
+    ...(await getPosts()).map(({ id, data }) => ({ params: { slug: 'notes/' + id }, props: data })),
   ];
 }
 

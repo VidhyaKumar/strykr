@@ -1,0 +1,5 @@
+/posts /notes/ 301
+/posts/ /notes/ 301
+/posts/* /notes/:splat 301
+/og/posts.png /og/notes.png 301
+/og/posts/* /og/notes/:splat 301

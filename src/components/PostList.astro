@@ -5,12 +5,12 @@ const posts = await getPosts();
 ---
 
 <div class="intro">
-  <h1>{archive ? 'All posts' : 'Field notes'}</h1>
+  <h1>{archive ? 'All notes' : 'Field notes'}</h1>
   <p>Exploring software development and agentic AI, by VK.</p>
 </div>
-<section aria-label="Posts">
+<section aria-label="Field notes">
   {(archive ? posts : posts.slice(0, 4)).map(({ id, data }) => (
-    <a class="entry" href={`/posts/${id}/`}>
+    <a class="entry" href={`/notes/${id}/`}>
       <strong>{data.title}</strong>
       <div class="meta">
         <span>{data.category}</span>
@@ -19,6 +19,6 @@ const posts = await getPosts();
     </a>
   ))}
 </section>
-<a class="more" href={archive ? '/' : '/posts/'}>
-  {archive ? '← Home' : 'All posts →'}
+<a class="more" href={archive ? '/' : '/notes/'}>
+  {archive ? '← Home' : 'All notes →'}
 </a>
