@@ -1,4 +1,5 @@
 ---
+import { pages } from '../metadata';
 import Site from '../layouts/Site.astro';
 import PostList from '../components/PostList.astro';
 import { apps } from '../apps';
@@ -6,7 +7,7 @@ import { getPosts } from '../posts';
 const posts = await getPosts();
 ---
 
-<Site title="Field notes">
+<Site {...pages.home}>
   <PostList />
   <section class="cards" aria-label="Apps">
     {Object.entries(apps).map(([id, app]) => {

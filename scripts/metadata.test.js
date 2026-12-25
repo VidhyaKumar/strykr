@@ -1,0 +1,54 @@
+import { test, expect } from 'bun:test';
+import sharp from 'sharp';
+
+const origin = 'https://strykr.dev';
+const pages = Array.from(new Bun.Glob('**/index.html').scanSync('dist'));
+
+test('the sitemap includes all published pages', async () => {
+  expect(pages).toContain('index.html');
+  expect(await Bun.file('dist/sitemap-index.xml').text()).toContain(origin + '/sitemap-0.xml');
+  const xml = await Bun.file('dist/sitemap-0.xml').text();
+  for (const page of pages) expect(xml).toContain(`<loc>${origin}/${page.slice(0, -10)}</loc>`);
+});
+
+for (const page of pages)
+  test(page, async () => {
+    const html = await Bun.file('dist/' + page).text();
+    const url = origin + '/' + page.slice(0, -10);
+    const post = page.startsWith('posts/') && page !== 'posts/index.html';
+    const meta = {};
+    new HTMLRewriter()
+      .on('meta', {
+        element(el) {
+          meta[el.getAttribute('property') ?? el.getAttribute('name')] = el.getAttribute('content');
+        },
+      })
+      .transform(html);
+    expect(html).toContain(`rel="canonical" href="${url}"`);
+    expect(meta['og:url']).toBe(url);
+    expect(meta['og:type']).toBe(post ? 'article' : 'website');
+    expect(meta['og:description']).toBe(meta.description);
+    expect(meta['twitter:card']).toBe('summary_large_image');
+    expect(meta['twitter:image']).toBe(meta['og:image']);
+    const image = new URL(meta['og:image']);
+    expect(image.origin).toBe(origin);
+    expect(image.pathname).toBe('/og/' + (page.slice(0, -11) || 'home') + '.png');
+    expect(await sharp('dist' + image.pathname).metadata()).toMatchObject({
+      format: 'png',
+      width: 1200,
+      height: 630,
+    });
+    const graph = JSON.parse(
+      html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1],
+    )['@graph'];
+    const person = graph.find((item) => item['@type'] === 'Person');
+    expect(person.name).toBe(meta.author);
+    expect(graph.find((item) => item['@type'] === 'WebSite').url).toBe(origin + '/');
+    if (post) {
+      const article = graph.find((item) => item['@type'] === 'BlogPosting');
+      expect(article.author['@id']).toBe(person['@id']);
+      expect(article.datePublished).toBe(html.match(/<time datetime="([^"]+)"/)[1]);
+      expect(meta['article:published_time']).toBe(article.datePublished);
+      expect(article.headline).toBe(meta['og:title']);
+    }
+  });

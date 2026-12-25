@@ -26,8 +26,9 @@ All MDX files in this folder are included in the build, including future dates. 
 
 1. Run `bun run check`.
 2. Run `bun run build`.
-3. Run `bun run preview --host 127.0.0.1` on port 4321.
-4. Run `bun run audit:site` with Chrome installed. Set `CHROME_PATH` if Chrome is outside the default installation directory.
+3. Run `bun test scripts/metadata.test.js` to check the sitemap, metadata and generated images in `dist/og/`.
+4. Run `bun run preview --host 127.0.0.1` on port 4321.
+5. Run `bun run audit:site` with Chrome installed. Set `CHROME_PATH` if Chrome is outside the default installation directory.
 
 The audit checks all built pages with the mobile and desktop Lighthouse presets. It saves HTML reports under `reports/` and exits unsuccessfully for any category below 100. Use `bun run audit:site / /posts/auslan/` to check specific routes.
 

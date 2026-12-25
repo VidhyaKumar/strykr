@@ -1,0 +1,16 @@
+export const pages = {
+  home: {
+    title: 'Field notes',
+    description:
+      'VK writes about building web apps, browser games and AI tools, from real-time Auslan recognition to rendering a 3D world.',
+  },
+  posts: {
+    title: 'All posts',
+    description:
+      'Browse all of VK’s field notes on software development, machine learning, graphics and browser performance.',
+  },
+  privacy: {
+    title: 'Privacy',
+    description: 'How strykr.dev handles visits and external links.',
+  },
+};

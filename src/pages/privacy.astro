@@ -1,8 +1,9 @@
 ---
+import { pages } from '../metadata';
 import Site from '../layouts/Site.astro';
 ---
 
-<Site title="Privacy" description="How strykr.dev handles visits and external links.">
+<Site {...pages.privacy}>
   <article>
     <div class="head">
       <a class="back" href="/">
