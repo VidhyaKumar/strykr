@@ -13,4 +13,8 @@ export const pages = {
     title: 'Privacy',
     description: 'How strykr.dev handles visits and external links.',
   },
+  404: {
+    title: 'Page not found',
+    description: 'This page doesn’t exist on strykr.dev.',
+  },
 };

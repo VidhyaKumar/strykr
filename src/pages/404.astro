@@ -1,0 +1,21 @@
+---
+import { pages } from '../metadata';
+import Site from '../layouts/Site.astro';
+---
+
+<Site {...pages[404]}>
+  <article>
+    <div class="head">
+      <a class="back" href="/">
+        ← Home
+      </a>
+      <h1>Page not found</h1>
+    </div>
+    <div class="copy">
+      <p>This page doesn’t exist. It may have moved.</p>
+      <p>
+        <a href="/notes/">Browse all notes</a>
+      </p>
+    </div>
+  </article>
+</Site>
