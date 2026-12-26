@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { cpSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { cpSync, mkdtempSync, readlinkSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -8,6 +8,7 @@ test('a nested note keeps its URL in the archive, page and feed', async () => {
   try {
     for (const path of ['src', 'public', 'astro.config.mjs', 'package.json', 'tsconfig.json'])
       cpSync(path, join(root, path), { recursive: true });
+    symlinkSync(readlinkSync('notes'), join(root, 'notes'), 'dir');
     symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
     await Bun.write(
       join(root, 'notes/guides/example.mdx'),

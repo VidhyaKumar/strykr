@@ -10,7 +10,7 @@ Run `bun run check` to run `bun lint`, `bun fmt --check` and `astro check`.
 
 ## Write a note
 
-Create `notes/my-slug.mdx`. The filename becomes `/notes/my-slug/`. Subfolders become part of the URL.
+Create `notes/my-slug.mdx` from the repo root. The `notes` symlink points to `src/content/notes`. The filename becomes `/notes/my-slug/`. Subfolders become part of the URL.
 
 ```mdx
 ---
@@ -26,7 +26,7 @@ Continue the article here.
 
 Omit `app` for an unrelated note. App keys and card content live in `src/apps.ts`. See `notes/auslan.mdx` for a named code block with a copy button and a full-width illustration.
 
-All MDX files in this folder are included in the build, including future dates. The newest four appear on the homepage. Each app card opens its latest article.
+All MDX files in this folder are included in the build, including future dates. The newest six appear on the homepage. Each app card opens its latest article.
 
 ## Verify a release
 

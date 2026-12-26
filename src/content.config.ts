@@ -5,7 +5,7 @@ import { apps } from './apps';
 
 export const collections = {
   notes: defineCollection({
-    loader: glob({ pattern: '**/*.mdx', base: './notes' }),
+    loader: glob({ pattern: '**/*.mdx', base: './src/content/notes' }),
     schema: z.object({
       title: z.string(),
       description: z.string(),
