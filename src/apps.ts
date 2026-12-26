@@ -8,6 +8,7 @@ export const apps = {
   },
   stillwater: {
     name: 'Stillwater',
+    href: 'https://stillwater.strykr.dev/',
     description: ['Explore a 3D world', 'in your browser.'],
     color: '#83AAFF',
     background: 'linear-gradient(160deg, #566A9A 0%, #303748 52%, #141C32 100%)',
