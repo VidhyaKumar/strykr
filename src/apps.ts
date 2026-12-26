@@ -1,9 +1,10 @@
 export const apps = {
   trackable: {
-    name: 'Trackable',
+    name: 'Handy',
+    href: 'https://handy.strykr.dev/',
     description: ['Practise Auslan', 'with your webcam.'],
-    color: '#E6E2D9',
-    background: 'linear-gradient(155deg, #FFFDF6 0%, #C9C5BB 100%)',
+    color: '#64e9be',
+    background: 'linear-gradient(155deg, #203d38 0%, #091514 100%)',
   },
   stillwater: {
     name: 'Stillwater',
@@ -24,3 +25,7 @@ export const apps = {
     background: 'linear-gradient(155deg,#8EE3CE,#0D806E)',
   },
 } as const;
+
+export function appHref(app: (typeof apps)[keyof typeof apps]) {
+  return 'href' in app ? app.href : undefined;
+}

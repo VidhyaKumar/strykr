@@ -2,7 +2,7 @@
 import { pages } from '../metadata';
 import Site from '../layouts/Site.astro';
 import NoteList from '../components/NoteList.astro';
-import { apps } from '../apps';
+import { apps, appHref } from '../apps';
 import { getNotes } from '../notes';
 const notes = await getNotes();
 ---
@@ -16,7 +16,7 @@ const notes = await getNotes();
         <a
           class="card"
           id={id}
-          href={latest ? `/notes/${latest.id}/` : undefined}
+          href={appHref(app) ?? (latest ? `/notes/${latest.id}/` : undefined)}
           style={`--accent:${app.color};--pattern:url(/apps/${id}-pattern.svg)`}
         >
           <img alt="" class="icon" style={{ background: app.background }} src={`/apps/${id}.svg`} />

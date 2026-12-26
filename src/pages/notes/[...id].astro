@@ -2,7 +2,7 @@
 import '../../styles/article.css';
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
-import { apps } from '../../apps';
+import { apps, appHref } from '../../apps';
 import { getNotes, formatDate } from '../../notes';
 
 export async function getStaticPaths() {
@@ -34,7 +34,7 @@ const { Content } = await render(note);
       <Content />
     </div>
     {app && (
-      <a class="related" href={`/#${app}`}>
+      <a class="related" href={appHref(apps[app]) ?? `/#${app}`}>
         <img
           class="icon"
           alt=""
