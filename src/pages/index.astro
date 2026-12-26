@@ -29,6 +29,8 @@ const notes = await getNotes();
         </a>
       );
     })}
+    <div class="placeholder" aria-hidden="true"></div>
+    <div class="placeholder" aria-hidden="true"></div>
   </section>
 </Site>
 
@@ -80,8 +82,13 @@ const notes = await getNotes();
   .cards {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: 16px;
     margin-top: var(--section-gap);
+  }
+  .placeholder {
+    border: 1px dashed var(--color-border);
+    border-radius: 16px;
   }
   .card {
     display: flex;
@@ -117,12 +124,6 @@ const notes = await getNotes();
     background: var(--pattern) center;
     mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 55%) 69%, rgb(0 0 0 / 40%) 92%);
   }
-  /* Keep the rings centred on the icon as the card width changes. */
-  #tempo::before {
-    background-position: center var(--ring-center);
-    transform-origin: center var(--ring-center);
-    --ring-center: calc(50% - 42px);
-  }
   .card .icon {
     width: 60px;
     height: 60px;
@@ -143,11 +144,6 @@ const notes = await getNotes();
         background-position: var(--drift-end);
       }
     }
-    @keyframes pulse-rings {
-      to {
-        transform: scale(1.055);
-      }
-    }
     #trackable {
       --drift-end: center calc(50% - 12px);
       --duration: 3s;
@@ -156,15 +152,8 @@ const notes = await getNotes();
       --drift-end: calc(50% + 108px) center;
       --duration: 8s;
     }
-    #folio {
-      --drift-end: calc(50% + 13px) center;
-      --duration: 3s;
-    }
-    #tempo {
-      --motion: pulse-rings 2s ease-in-out alternate;
-    }
     .card::before {
-      animation: var(--motion, drift var(--duration) linear) infinite paused;
+      animation: drift var(--duration) linear infinite paused;
     }
     .card:focus-visible {
       --icon-lift: translateY(-3px) scale(1.06);
@@ -199,9 +188,6 @@ const notes = await getNotes();
       width: 52px;
       height: 52px;
       margin-bottom: 16px;
-    }
-    #tempo::before {
-      --ring-center: calc(50% - 39px);
     }
     .card small {
       font: 0.8125rem/1.4 var(--sans);
