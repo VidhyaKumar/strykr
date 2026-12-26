@@ -75,3 +75,147 @@ const notes = await getNotes();
     }
   }
 </script>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: var(--section-gap);
+  }
+  .card {
+    display: flex;
+    position: relative;
+    align-items: center;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 32px 6px 19px;
+    gap: 0;
+    text-align: center;
+    border-radius: 16px;
+    isolation: isolate;
+    overflow: clip;
+    background:
+      radial-gradient(
+        ellipse 78% 72% at 50% 22%,
+        color-mix(in srgb, var(--accent) 16%, transparent),
+        color-mix(in srgb, var(--accent) 13%, transparent) 25%,
+        color-mix(in srgb, var(--accent) 7%, transparent) 50%,
+        color-mix(in srgb, var(--accent) 2%, transparent) 75%,
+        transparent
+      ),
+      linear-gradient(var(--color-bg-raised-start), var(--color-bg-raised-end));
+    border: 1px solid var(--color-border);
+    font: 500 1rem/1.4 var(--sans);
+    letter-spacing: -0.025em;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    z-index: -1;
+    background: var(--pattern) center;
+    mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 55%) 69%, rgb(0 0 0 / 40%) 92%);
+  }
+  /* Keep the rings centred on the icon as the card width changes. */
+  #tempo::before {
+    background-position: center var(--ring-center);
+    transform-origin: center var(--ring-center);
+    --ring-center: calc(50% - 42px);
+  }
+  .card .icon {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    margin-bottom: 22px;
+  }
+  @media (hover: hover) {
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      z-index: 1;
+      --icon-lift: translateY(-3px) scale(1.06);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Move by one SVG tile per cycle so the pattern repeats seamlessly. */
+    @keyframes drift {
+      to {
+        background-position: var(--drift-end);
+      }
+    }
+    @keyframes pulse-rings {
+      to {
+        transform: scale(1.055);
+      }
+    }
+    #trackable {
+      --drift-end: center calc(50% - 12px);
+      --duration: 3s;
+    }
+    #stillwater {
+      --drift-end: calc(50% + 108px) center;
+      --duration: 8s;
+    }
+    #folio {
+      --drift-end: calc(50% + 13px) center;
+      --duration: 3s;
+    }
+    #tempo {
+      --motion: pulse-rings 2s ease-in-out alternate;
+    }
+    .card::before {
+      animation: var(--motion, drift var(--duration) linear) infinite paused;
+    }
+    .card:focus-visible {
+      --icon-lift: translateY(-3px) scale(1.06);
+    }
+    .card .icon {
+      transform: var(--icon-lift, none);
+      transition: transform 0.18s ease;
+    }
+    .card {
+      transition: border-color 0.2s;
+    }
+  }
+  .card small {
+    display: block;
+    color: var(--color-text-secondary);
+    font: 0.875rem/1.43 var(--sans);
+    letter-spacing: -0.01em;
+    margin-top: 6px;
+  }
+  @media (max-width: 760px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      min-height: 181px;
+      padding: 25px 3px 17px;
+      gap: 0;
+      font-size: 0.9375rem;
+    }
+    .card .icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 16px;
+    }
+    #tempo::before {
+      --ring-center: calc(50% - 39px);
+    }
+    .card small {
+      font: 0.8125rem/1.4 var(--sans);
+      margin-top: 5px;
+    }
+  }
+  @media (max-width: 370px) {
+    .cards {
+      gap: 8px;
+    }
+  }
+  @container (max-width: 16.5rem) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

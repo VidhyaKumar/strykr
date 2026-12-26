@@ -6,6 +6,22 @@ export default defineConfig({
   site: 'https://strykr.dev',
   build: { inlineStylesheets: 'always' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  markdown: {
+    shikiConfig: {
+      theme: {
+        name: 'strykr',
+        type: 'dark',
+        fg: 'var(--color-text-primary)',
+        bg: 'var(--color-bg-surface)',
+        settings: [
+          {
+            scope: ['keyword', 'storage'],
+            settings: { foreground: 'var(--color-syntax-keyword)' },
+          },
+        ],
+      },
+    },
+  },
   integrations: [mdx(), sitemap()],
   devToolbar: { enabled: false },
 });

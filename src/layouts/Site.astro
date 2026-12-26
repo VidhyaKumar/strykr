@@ -156,3 +156,71 @@ const schema = {
     </footer>
   </body>
 </html>
+
+<style>
+  header,
+  footer,
+  nav,
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header,
+  footer {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding-block: 12px;
+  }
+  header {
+    min-height: var(--header-height);
+    border-bottom: var(--divider);
+  }
+  .brand {
+    font-size: 1.4375rem;
+    letter-spacing: -0.05em;
+    font-weight: 650;
+    gap: 10px;
+  }
+  nav {
+    color: var(--color-icon);
+    gap: 24px;
+  }
+  .brand img,
+  nav a {
+    flex-shrink: 0;
+  }
+  nav svg {
+    display: block;
+  }
+  footer {
+    min-height: var(--footer-height);
+    padding-bottom: 14px;
+    color: var(--color-text-subtle);
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+  @media (hover: hover) {
+    nav a:hover {
+      color: var(--color-text-hover);
+    }
+    footer a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+  }
+  @media (max-width: 370px) {
+    nav {
+      gap: 14px;
+    }
+  }
+  nav a {
+    padding: 6px;
+    margin: -6px;
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 36px;
+  }
+</style>

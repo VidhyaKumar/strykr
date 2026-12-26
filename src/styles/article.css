@@ -1,0 +1,61 @@
+.back {
+  font: 500 0.9375rem/1.6 var(--sans);
+  color: var(--color-text-muted);
+  width: fit-content;
+}
+@media (hover: hover) {
+  .back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+}
+article {
+  --serif: 'Crimson Pro', 'Crimson Regular Fallback', serif;
+  --sans: Geist, 'Geist Body Fallback', 'Geist Arial Fallback', sans-serif;
+  color: var(--color-text-body);
+  font: 1.125rem/1.6 var(--sans);
+}
+.head {
+  grid-template-columns: minmax(0, 1fr);
+  /* The back link has 6px of space above its text. */
+  padding: calc(var(--edge-gap) - 6px) 0 var(--block-gap);
+  display: grid;
+  gap: 16px;
+}
+.head .back {
+  margin-bottom: 4px;
+}
+.head h1 {
+  color: var(--color-text-primary);
+}
+@media (max-width: 800px) {
+  article {
+    font: 1.0625rem/1.6 var(--sans);
+  }
+  .head {
+    gap: 12px;
+  }
+}
+@container (max-width: 30rem) {
+  .head h1 {
+    line-height: 1.4;
+  }
+}
+.copy a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.copy > p:first-child {
+  font: 1.4375rem/1.5 var(--serif);
+  color: var(--color-text-primary);
+}
+.copy > * + :where(:not(figure, .code, pre)) {
+  margin-top: 24px;
+}
+@media (max-width: 800px) {
+  .copy > p:first-child {
+    font: 1.25rem/1.5 var(--serif);
+  }
+}
