@@ -3,7 +3,7 @@ export const apps = {
     name: 'Handy',
     href: 'https://handy.strykr.dev/',
     description: ['Practise Auslan', 'with your webcam.'],
-    color: '#64e9be',
+    color: '#72edc4',
     background: 'linear-gradient(155deg, #203d38 0%, #091514 100%)',
   },
   stillwater: {
