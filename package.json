@@ -5,6 +5,7 @@
   "scripts": {
     "check": "bun lint && bun fmt --check && astro check",
     "audit:site": "node scripts/audit.mjs",
+    "audit:vitals": "node scripts/vitals/check.mjs && bun scripts/vitals/interact.ts && bun scripts/vitals/summary.ts",
     "dev": "astro dev",
     "build": "astro build",
     "deploy": "bun run build && cf deploy dist",

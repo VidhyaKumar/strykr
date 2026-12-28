@@ -60,3 +60,12 @@ check every built page on https://strykr.dev. To check only the homepage, run
 
 The command saves mobile and desktop reports in `reports/production/` and exits
 with a nonzero status if any category scores below 100.
+
+## Production vitals report
+
+Run `bun run build` to refresh the route list, then `bun run audit:vitals` with
+Chrome and `agent-browser` installed. The scripts in `scripts/vitals/` run mobile
+and desktop Lighthouse checks and collect three desktop interaction samples per
+page. Open `reports/vitals/index.html` for the summary.
+
+Keep generated output in `reports/`. Git and TypeScript ignore this directory.
