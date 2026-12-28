@@ -11,7 +11,7 @@ function font(name: string) {
 const serif = font('crimson');
 const brand = font('geist').getVariation({ wght: 650 });
 const mono = font('geist-mono');
-const logo = readFileSync('public/favicon.svg', 'utf8');
+const logo = readFileSync('public/logo.svg', 'utf8');
 
 // Outline the local fonts so the build never depends on system fonts.
 function text(face: Font, value: string, size: number, x: number, y: number, color = '#f5f5f5') {
