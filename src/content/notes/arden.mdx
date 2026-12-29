@@ -1,0 +1,80 @@
+---
+title: How I built a 3D walkthrough with Codex
+category: AI engineering
+date: 2026-12-29
+description: I used Codex to turn architectural drawings and artist impressions of Arden Jindalee into a 3D walkthrough. One of the trickiest things to explain to an AI was how to carry a handbag.
+---
+
+import { Image } from 'astro:assets';
+import walk from '../../assets/arden/walk.jpg';
+import before from '../../assets/arden/before.jpg';
+import after from '../../assets/arden/after.jpg';
+
+Open a single HTML file and you can walk down Maritime Drive, step into the lobby and take the lift to a furnished apartment on level six. The whole thing runs offline. Codex helped me write the software. Once you’re walking around, there’s no model making decisions about what to draw next.
+
+<figure>
+  <Image
+    src={walk}
+    alt="A woman carrying a woven shoulder bag walks between the balconies of Arden and a row of pines."
+  />
+  <figcaption>Following the walker along Maritime Drive in the Three.js scene.</figcaption>
+</figure>
+
+## Giving Codex a place to start
+
+I had two kinds of reference material for [Arden Jindalee](https://ardenjindalee.com.au/). The [architectural drawings](https://www.planning.wa.gov.au/docs/default-source/daps/agenda---no-163---city-of-wanneroo8e8f9f1d-f4ed-4ee0-bfec-6d1d4f014c88.pdf?sfvrsn=dd5b24f6_1#page=38) gave me the layout of a Type E apartment. The artist impressions showed details like the joinery, the planting and the curve of the balconies.
+
+They also disagreed in a way that mattered once you could move the camera. In the [Maritime Drive impression](https://ardenjindalee.com.au/img/render24.jpg), you’re looking towards the ocean. Follow the street alignment in the model and you’re looking towards Jindalee Boulevard. I kept the street alignment. You can turn around and look back.
+
+I worked with Codex on a set of TypeScript functions that build the scene in Three.js. There’s a function for the façade, another for the apartment and another for the coast. That gave me a useful way to direct changes. If the pines looked wrong from the footpath, Codex could change how a pine branches, rebuild the scene and capture the same view again.
+
+This is an independent reconstruction. I modelled one apartment in detail and left the others as exterior shells.
+
+## How do you test a handbag?
+
+I initially asked Codex to make the way she held the bag look more natural. Looking at the result, I could be more specific. Her arm needed to pass through both handles and her fingers needed to hold the straps in place. I asked Codex to look at reference photos of how people actually carry a tote.
+
+A still frame can look convincing even when the leather slides through a closed fist as the character walks. Checking that there’s _some_ leather between her fingers on every frame would miss that bug.
+
+The test Codex wrote follows the same points on the strap for 120 frames. Here’s a shortened version of the grip check.
+
+```ts
+local.copy(hand.matrixWorld);
+local.invert();
+local.multiply(bag.matrixWorld);
+
+for (const [i, start] of held) {
+  v.fromBufferAttribute(pos, i);
+  v.applyMatrix4(local);
+  const d = v.distanceTo(start);
+  slip = Math.max(slip, d);
+}
+```
+
+That matrix puts the bag in the hand’s coordinate system. Now the character can run, stop and turn through 180 degrees and the points in her grip should barely move. The test fails if any of them slips by a millimetre or more.
+
+## Giving the agent feedback it can use
+
+I could review two screenshots and tell Codex which verge looked better. I couldn’t tell from either image whether a shrub further up the street was growing through the footpath.
+
+<figure>
+  <Image src={before} alt="Bare soil separates the paving from shrubs under the pines." />
+  <figcaption>Before the planting pass. Notice the strip of soil on the right.</figcaption>
+</figure>
+
+<figure>
+  <Image src={after} alt="Denser planting reaches the edge of the paving along Maritime Drive." />
+  <figcaption>After the change, from the same camera position.</figcaption>
+</figure>
+
+So we gave Codex a second view of the problem. A test looks straight down, sampling the street every five centimetres. It reads the transparency of the leaf textures so the gaps between leaves still count as gaps. It ignores everything above 1.9 metres so a pine canopy can overhang the path.
+
+Low foliage covered 77% of the sampled verge before the change and 96% afterwards. In the middle 1.75 metres of the footpath, coverage went from 2.4% to zero. Codex could rerun that check each time it changed the planting. I could concentrate on how the street looked at eye level.
+
+## Checking the cost of a change
+
+All that greenery added up to 1.92 million vertices. I had Codex work on the memory cost as well. The WebGPU renderer keeps each vertex position at full precision and packs values like the surface direction and texture coordinates into smaller integers. Going from 48 to 28 bytes per vertex saved about 38 MB.
+
+To check playback, we ran the same 16-scene tour three times in Chromium at 1080p on an M5 Pro. WebGPU averaged almost exactly 60 fps each time. The longest gap between frames was still 33.3 milliseconds, enough to miss a refresh on a 60 Hz display.
+
+That’s the question I keep coming back to when I work with a coding agent. What could still be wrong if the check passes? A 60 fps average can hide a stutter. A closed hand can hide a slipping strap. Once I can describe the failure, I can ask Codex to write a test that catches it on the next pass.
