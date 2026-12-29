@@ -4,6 +4,11 @@ import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://strykr.dev',
+  image: {
+    layout: 'constrained',
+    responsiveStyles: true,
+    breakpoints: [384, 480, 640, 768, 1080, 1280, 1536],
+  },
   build: { inlineStylesheets: 'always' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   markdown: {

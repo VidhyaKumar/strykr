@@ -1,0 +1,10 @@
+---
+import { Image, type LocalImageProps } from 'astro:assets';
+
+type Props = LocalImageProps;
+
+// Match the body width in global.css, including the 24px gutters.
+const sizes = 'min(768px, 100vw - 48px)';
+---
+
+<Image sizes={sizes} {...Astro.props} />

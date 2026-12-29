@@ -61,3 +61,30 @@ for (const page of pages)
       expect(article.headline).toBe(meta['og:title']);
     }
   });
+
+test('large article images offer a smaller download and a high-density version', async () => {
+  for (const page of pages.filter((path) => path.startsWith('notes/'))) {
+    const images = [];
+    new HTMLRewriter()
+      .on('article img', {
+        element(el) {
+          if (Number(el.getAttribute('width')) <= 768 || el.getAttribute('src').endsWith('.svg'))
+            return;
+          images.push(el.getAttribute('srcset') ?? '');
+          expect(el.getAttribute('sizes')).toBeTruthy();
+        },
+      })
+      .transform(await Bun.file('dist/' + page).text());
+    for (const srcset of images) {
+      const widths = [];
+      for (const candidate of srcset.split(',')) {
+        const [url, descriptor] = candidate.trim().split(/\s+/);
+        const { width } = await sharp('dist' + url).metadata();
+        expect(descriptor).toBe(width + 'w');
+        widths.push(width);
+      }
+      expect(Math.min(...widths)).toBeLessThanOrEqual(480);
+      expect(Math.max(...widths)).toBeGreaterThan(768);
+    }
+  }
+});
