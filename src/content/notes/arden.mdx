@@ -24,9 +24,9 @@ Open a single HTML file and you can walk down Maritime Drive, step into the lobb
 
 I had two kinds of reference material for [Arden Jindalee](https://ardenjindalee.com.au/). The [architectural drawings](https://www.planning.wa.gov.au/docs/default-source/daps/agenda---no-163---city-of-wanneroo8e8f9f1d-f4ed-4ee0-bfec-6d1d4f014c88.pdf?sfvrsn=dd5b24f6_1#page=38) gave me the layout of a Type E apartment. The artist impressions showed details like the joinery, the planting and the curve of the balconies.
 
-They also disagreed in a way that mattered once you could move the camera. In the [Maritime Drive impression](https://ardenjindalee.com.au/img/render24.jpg), you’re looking towards the ocean. Follow the street alignment in the model and you’re looking towards Jindalee Boulevard. I kept the street alignment. You can turn around and look back.
+In the [Maritime Drive impression](https://ardenjindalee.com.au/img/render24.jpg), you’re looking towards the ocean. Line up the camera with the street in the model and you’re looking towards Jindalee Boulevard. I kept the street alignment. You can turn around and look back.
 
-I worked with Codex on a set of TypeScript functions that build the scene in Three.js. There’s a function for the façade, another for the apartment and another for the coast. That gave me a useful way to direct changes. If the pines looked wrong from the footpath, Codex could change how a pine branches, rebuild the scene and capture the same view again.
+I worked with Codex on a set of TypeScript functions that build the scene in Three.js. There’s a function for the façade, another for the apartment and another for the coast. If the pines looked wrong from the footpath, Codex could change how a pine branches, rebuild the scene and capture the same view again.
 
 This is an independent reconstruction. I modelled one apartment in detail and left the others as exterior shells.
 
@@ -67,7 +67,7 @@ I could review two screenshots and tell Codex which verge looked better. I could
   <figcaption>After the change, from the same camera position.</figcaption>
 </figure>
 
-So we gave Codex a second view of the problem. A test looks straight down, sampling the street every five centimetres. It reads the transparency of the leaf textures so the gaps between leaves still count as gaps. It ignores everything above 1.9 metres so a pine canopy can overhang the path.
+We added a test that samples the street from above every five centimetres. It reads the transparency of the leaf textures so the gaps between leaves still count as gaps. To allow the pine canopy to overhang the path, the test ignores everything above 1.9 metres.
 
 Low foliage covered 77% of the sampled verge before the change and 96% afterwards. In the middle 1.75 metres of the footpath, coverage went from 2.4% to zero. Codex could rerun that check each time it changed the planting. I could concentrate on how the street looked at eye level.
 
@@ -77,4 +77,4 @@ All that greenery added up to 1.92 million vertices. I had Codex work on the mem
 
 To check playback, we ran the same 16-scene tour three times in Chromium at 1080p on an M5 Pro. WebGPU averaged almost exactly 60 fps each time. The longest gap between frames was still 33.3 milliseconds, enough to miss a refresh on a 60 Hz display.
 
-That’s the question I keep coming back to when I work with a coding agent. What could still be wrong if the check passes? A 60 fps average can hide a stutter. A closed hand can hide a slipping strap. Once I can describe the failure, I can ask Codex to write a test that catches it on the next pass.
+When a check passes, I still ask what could be wrong. Once I can describe the failure, I can ask Codex to write a test that catches it on the next pass.
